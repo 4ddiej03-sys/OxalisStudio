@@ -554,16 +554,16 @@ export function AddiePage({ navigate }) {
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <p style={{ fontFamily: sans, fontSize: 11, fontWeight: 500, letterSpacing: 4, textTransform: "uppercase", color: "#fffa63", marginBottom: 16 }}>Highlights of the week</p>
           <h2 style={{ fontFamily: serif, fontSize: "clamp(32px, 4vw, 56px)", fontWeight: 300, color: "#f5f0e8", lineHeight: 1, marginBottom: 72 }}>
-            Movenpick<br /><em style={{ fontStyle: "italic", fontWeight: 700, fontSize: 24 }}>Princess Wharf</em>
+            Mövenpick<br /><em style={{ fontStyle: "italic", fontWeight: 700, fontSize: 24 }}>Princess Wharf</em>
           </h2>
           <p style={{ fontFamily: serif, fontSize: 24, color: "#f5f0e8", lineHeight: 1.9, marginBottom: 24 }}>
               Visited Mövenpick at Princes Wharf on Sunday and had the hazelnut chocolate waffles. The waffles were deliciously crispy, paired with super creamy chocolate salted caramel ice cream. The presentation was spot on, showcasing the waffle right in the centre like a work of art.
             </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 2, background: "rgba(255,255,255,0.04)" }}>
             {[
+              { title: "Mövenpick", desc: "Auckland, Switzerland Dessert."},
               { title: "Kazu", desc: "Montreal, Japanese Cuisine."},
               { title: "Banana Leaf", desc: "Vancouver, Malaysian Cuisine."},
-              { title: "Mövenpick", desc: "Auckland, Switzerland Dessert."},
               
               
               
