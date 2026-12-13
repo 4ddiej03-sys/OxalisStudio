@@ -554,16 +554,16 @@ export function AddiePage({ navigate }) {
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <p style={{ fontFamily: sans, fontSize: 11, fontWeight: 500, letterSpacing: 4, textTransform: "uppercase", color: "#fffa63", marginBottom: 16 }}>Highlights of the week</p>
           <h2 style={{ fontFamily: serif, fontSize: "clamp(32px, 4vw, 56px)", fontWeight: 300, color: "#f5f0e8", lineHeight: 1, marginBottom: 72 }}>
-            Chomna Thai<br /><em style={{ fontStyle: "italic", fontWeight: 700, fontSize: 24 }}>Thai Cuisine</em>
+            Movenpick<br /><em style={{ fontStyle: "italic", fontWeight: 700, fontSize: 24 }}>Princess Wharf</em>
           </h2>
           <p style={{ fontFamily: serif, fontSize: 24, color: "#f5f0e8", lineHeight: 1.9, marginBottom: 24 }}>
-              We hope that what we write here will bring you joy in reading and motivate you to get up, rush to these places, and experience the beautifully prepared food at your table.
+              Visited Mövenpick at Princes Wharf on Sunday and had the hazelnut chocolate waffles. The waffles were deliciously crispy, paired with super creamy chocolate salted caramel ice cream. The presentation was spot on, showcasing the waffle right in the centre like a work of art.
             </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 2, background: "rgba(255,255,255,0.04)" }}>
             {[
-              { title: "Kazu", desc: "Montreal, Japanese."},
-              { title: "Banana Leaf", desc: "Vancouver, Malaysian."},
-              { title: "Chom Na", desc: "Auckland, Thai."},
+              { title: "Kazu", desc: "Montreal, Japanese Cuisine."},
+              { title: "Banana Leaf", desc: "Vancouver, Malaysian Cuisine."},
+              { title: "Mövenpick", desc: "Auckland, Switzerland Dessert."},
               
               
               
@@ -1077,7 +1077,26 @@ export function ContactPage({ navigate }) {
 
 export const BLOG_POSTS = [
   
-    // ROMULUS & REMUS - AUCKLAND/
+  // MOVENPICK - AUCKLAND/
+  {
+    id: "movenpick-auckland",
+    title: "Mövenpick Ice Cream, Auckland",
+    subtitle: "Indulging in Mövenpick’s rich, creamy Swiss ice cream while taking in Auckland’s sparkling waterfront views at Princes Wharf feels like the ultimate seaside treat.",
+    date: "December 2026",
+    cuisine: "Switzerland",
+    city: "Auckland",
+    coverImage: "/blog-movenpick.jpg",       // ← ADD THIS — put photo in public/
+    coverColor: "#fdf5f0",              // ← kept as fallback if photo missing
+    coverEmoji: "🇨🇭",
+    excerpt: "What began as a Swiss culinary creation in the 1960s has sparked an undeniable ice cream craze across Auckland’s waterfront.",
+    body: `The Hazelnut Chocolate Waffle at Mövenpick Princes Wharf arrives looking like an edible sculpture, stacked vertically on a sleek dark plate dusted with rich cocoa crumbs. The golden waffle wedges are propped up like a teepee around a velvety scoop of ice cream, creating an impressive centerpiece topped with a crisp chocolate-dipped wafer stick and a delicate rosette of whipped cream.
+
+Biting into the freshly baked Belgian waffles delivers a satisfying, golden crunch on the outside while staying light and airy on the inside. They are generously drizzled with glossy hazelnut chocolate spread, which melts into the deep waffle pockets and pairs effortlessly with the rich, creamy scoop of Chocolate Salted Caramel ice cream nestled at the center.
+
+Resting right at the base of the tower are two adorable, round hazelnut biscuit treats filled with smooth praline cream, adding an extra layer of nutty texture to every bite. From the dramatic height of the plating to the contrast of warm, crispy pastry and cold, decadent ice cream, enjoying life in every bite and tasting this heavenly, creamy ice cream is the best treat you can ever indulge in on a day adventure—just don't forget your daily exercise! 😉
+`,
+  },
+  // ROMULUS & REMUS - AUCKLAND/
   {
     id: "romulus-remus-auckland",
     title: "Romulus & Remus, Auckland",

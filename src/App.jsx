@@ -32,6 +32,7 @@ export default function App() {
     addie:      <AddiePage navigate={navigate} />,
     "addie-blog": <AddieBlogPage navigate={navigate} />,
     // Blog posts — one entry per post id:
+        "blog-movenpick-auckland":       <AddieBlogPostPage navigate={navigate} postId="movenpick-auckland" />,
         "blog-romulus-remus-auckland":       <AddieBlogPostPage navigate={navigate} postId="romulus-remus-auckland" />,
         "blog-chom-na-thai-auckland":       <AddieBlogPostPage navigate={navigate} postId="chom-na-thai-auckland" />,  
         "blog-kazu-montreal":               <AddieBlogPostPage navigate={navigate} postId="kazu-montreal" />,
