@@ -1083,7 +1083,7 @@ export const BLOG_POSTS = [
     title: "Mövenpick Ice Cream, Auckland",
     subtitle: "Indulging in Mövenpick’s rich, creamy Swiss ice cream while taking in Auckland’s sparkling waterfront views at Princes Wharf feels like the ultimate seaside treat.",
     date: "December 2026",
-    cuisine: "Switzerland",
+    cuisine: "Swiss",
     city: "Auckland",
     coverImage: "/blog-movenpick.jpg",       // ← ADD THIS — put photo in public/
     coverColor: "#fdf5f0",              // ← kept as fallback if photo missing
