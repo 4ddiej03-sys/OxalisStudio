@@ -704,6 +704,9 @@ export function JadorePage({ navigate }) {
     { src: '/jadore-7.jpg', type: 'image' },
     { src: '/jadore-8.jpg', type: 'image' },
     { src: '/jadore-9.jpg', type: 'image' },
+    { src: '/jadore-10.jpg', type: 'image' },
+    { src: '/jadore-11.jpg', type: 'image' },
+    { src: '/jadore-12.jpg', type: 'image' },
   ];
 
   return (
