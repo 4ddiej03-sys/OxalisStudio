@@ -271,7 +271,9 @@ export function PublicationPage({ navigate }) {
               <img
                 src={publicationPhoto}
                 alt="publication-profile.jpg"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                draggable={false}
+                onContextMenu={e => e.preventDefault()}
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", userSelect: "none", WebkitTouchCallout: "none" }}
               />
             </div>
             {/* ↑ END OF PHOTO REPLACEMENT */}
@@ -329,7 +331,7 @@ export function PublicationPage({ navigate }) {
           </h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 4 }}>
             {GALLERY.map((item, i) => (
-              <GridItem key={i} item={item} index={i} />
+              <JadoreGridItem key={i} item={item} index={i} />
             ))}
           </div>
         </div>
