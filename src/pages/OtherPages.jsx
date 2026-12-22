@@ -593,12 +593,8 @@ export function AddiePage({ navigate }) {
           </h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 4 }}>
             {GALLERY.map((src, i) => (
-              <div key={i} style={{ aspectRatio: "1/1", overflow: "hidden" }}>
-                <img
-                  src={src}
-                  alt={`Addie photo ${i + 1}`}
-                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                />
+              <JadoreGridItem key={i} item={{ src: `/${src}`, type: "image" }} index={i} />
+              ))}
               </div>
             ))}
           </div>
