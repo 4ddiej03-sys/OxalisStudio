@@ -666,11 +666,22 @@ function GridItem({ item, index }) {
     );
   }
 
-  return (
-    <div style={{ aspectRatio: "1/1", overflow: "hidden", position: "relative", background: "#000" }}>
-      <video ref={videoRef} src={item.src} muted playsInline onEnded={() => setPlaying(false)}
-        style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} />
-      <div style={{ position: "absolute", bottom: 10, left: 10, display: "flex", gap: 6 }}>
+    return (
+    <div style={{ aspectRatio: "1/1", overflow: "hidden", position: "relative", background: "#000", cursor: "zoom-in" }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onContextMenu={e => e.preventDefault()}>
+      <video ref={videoRef} src={item.src} muted playsInline
+        onEnded={() => setPlaying(false)}
+        controlsList="nodownload"
+        disablePictureInPicture
+        style={{
+          objectFit: "contain", display: "block", pointerEvents: "none", ...noSave,
+          ...(hovered
+            ? { position: "fixed", top: "10vh", left: "10vw", width: "80vw", height: "80vh", zIndex: 999, background: "rgba(0,0,0,0.85)", boxShadow: "0 0 0 100vmax rgba(0,0,0,0.85)" }
+            : { width: "100%", height: "100%" }),
+        }} />
+      <div style={{ position: "absolute", bottom: 10, left: 10, display: "flex", gap: 6, zIndex: 1000 }}>
         <button onClick={togglePlay}
           style={{ background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 36, height: 36, cursor: "pointer", color: "#fff", fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center" }}>
           {playing ? '⏸' : '▶'}
