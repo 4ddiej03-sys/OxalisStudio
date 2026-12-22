@@ -594,8 +594,6 @@ export function AddiePage({ navigate }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 4 }}>
             {GALLERY.map((src, i) => (
               <JadoreGridItem key={i} item={{ src: `/${src}`, type: "image" }} index={i} />
-              ))}
-              </div>
             ))}
           </div>
         </div>
