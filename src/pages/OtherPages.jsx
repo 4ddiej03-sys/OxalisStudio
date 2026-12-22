@@ -531,7 +531,9 @@ export function AddiePage({ navigate }) {
               <img
                 src={addiePhoto}
                 alt="addie-profile.jpg"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                draggable={false}
+                onContextMenu={e => e.preventDefault()}
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", userSelect: "none", WebkitTouchCallout: "none" }}
               />
             </div>
             {/* ↑ END OF PHOTO REPLACEMENT */}
