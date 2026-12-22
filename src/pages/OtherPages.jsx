@@ -668,7 +668,7 @@ function GridItem({ item, index }) {
 
   return (
     <div style={{ aspectRatio: "1/1", overflow: "hidden", position: "relative", background: "#000" }}>
-      <video ref={videoRef} src={item.src} loop muted playsInline
+      <video ref={videoRef} src={item.src} muted playsInline onEnded={() => setPlaying(false)}
         style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} />
       <div style={{ position: "absolute", bottom: 10, left: 10, display: "flex", gap: 6 }}>
         <button onClick={togglePlay}
