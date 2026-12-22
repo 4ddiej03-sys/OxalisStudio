@@ -394,7 +394,9 @@ export function SJACPage({ navigate }) {
               <img
                 src={sjacPhoto}
                 alt="sjac-profile.jpg"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                draggable={false}
+                onContextMenu={e => e.preventDefault()}
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", userSelect: "none", WebkitTouchCallout: "none" }}
               />
             </div>
             {/* ↑ END OF PHOTO REPLACEMENT */}
@@ -453,8 +455,8 @@ export function SJACPage({ navigate }) {
           </h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 4 }}>
             {GALLERY.map((item, i) => (
-                <GridItem item={item} index={i} />
-            ))}
+              <JadoreGridItem key={i} item={item} index={i} />
+              ))}
           </div>
         </div>
       </section>
