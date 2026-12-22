@@ -612,6 +612,7 @@ function JadoreGridItem({ item, index }) {
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [hovered, setHovered] = useState(false);
+  const popped = { position: "fixed", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: `min(90vw, ${90 * ratio}vh)`, aspectRatio: ratio, zIndex: 999, boxShadow: "0 0 0 100vmax rgba(0,0,0,0.85)" };
 
   const togglePlay = () => {
     if (playing) { videoRef.current.pause(); }
@@ -627,7 +628,7 @@ function JadoreGridItem({ item, index }) {
   const noSave = { userSelect: "none", WebkitUserSelect: "none", WebkitTouchCallout: "none", pointerEvents: "none" };
   const buttonStyle = { background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 36, height: 36, cursor: "pointer", color: "#fff", fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center" };
   const overlay = { position: "fixed", top: 0, left: 0, right: 0, bottom: 0, zIndex: 999, background: "rgba(0,0,0,0.85)", display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" };
-  const popped = { position: "fixed", top: "10vh", left: "10vw", width: "80vw", height: "80vh", zIndex: 999, background: "#000", boxShadow: "0 0 0 100vmax rgba(0,0,0,0.85)" };
+  
 
   return (
     <div
@@ -651,6 +652,7 @@ function JadoreGridItem({ item, index }) {
         <>
           <video ref={videoRef} src={item.src} muted playsInline
             onEnded={() => setPlaying(false)}
+            onLoadedMetadata={e => setRatio(e.target.videoWidth / e.target.videoHeight)}
             controlsList="nodownload"
             disablePictureInPicture
             style={{ objectFit: "contain", display: "block", ...noSave, ...(hovered ? popped : { width: "100%", height: "100%" }) }} />
