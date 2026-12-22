@@ -607,7 +607,7 @@ export function AddiePage({ navigate }) {
 //-------------------------------------------------------------------------------------------------------
 // ─── GridItem (for JadorePage videos + ALL VIDEO & IMAGE) START ───────────────────────────────────────
 
-function GridItem({ item, index }) {
+function JadoreGridItem({ item, index }) {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -624,73 +624,42 @@ function GridItem({ item, index }) {
     setMuted(!muted);
   };
 
-  if (item.type === 'image') {
-    return (
-      <div
-        style={{ aspectRatio: "1/1", overflow: "hidden", background: "#f0f0ee", position: "relative", cursor: "zoom-in" }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-      >
-        <img src={item.src} alt={`photo ${index + 1}`}
-          style={{
-            width: "100%", height: "100%",
-            objectFit: item.fit || "cover",
-            display: "block",
-            transition: "transform 0.4s ease",
-            transform: hovered ? "scale(1.06)" : "scale(1)",
-          }} />
+  const noSave = { userSelect: "none", WebkitUserSelect: "none", WebkitTouchCallout: "none", pointerEvents: "none" };
+  const buttonStyle = { background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 36, height: 36, cursor: "pointer", color: "#fff", fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center" };
+  const overlay = { position: "fixed", top: 0, left: 0, right: 0, bottom: 0, zIndex: 999, background: "rgba(0,0,0,0.85)", display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" };
+  const popped = { position: "fixed", top: "10vh", left: "10vw", width: "80vw", height: "80vh", zIndex: 999, background: "#000", boxShadow: "0 0 0 100vmax rgba(0,0,0,0.85)" };
 
-        {/* Hover overlay — pops image up */}
-        {hovered && (
-          <div style={{
-            position: "fixed",
-            top: 0, left: 0, right: 0, bottom: 0,
-            zIndex: 999,
-            background: "rgba(0,0,0,0.85)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            pointerEvents: "none",
-          }}>
-            <img src={item.src} alt={`photo ${index + 1}`}
-              style={{
-                maxWidth: "80vw",
-                maxHeight: "80vh",
-                objectFit: "contain",
-                display: "block",
-                boxShadow: "0 40px 80px rgba(0,0,0,0.6)",
-              }} />
-          </div>
-        )}
-      </div>
-    );
-  }
-
-    return (
-    <div style={{ aspectRatio: "1/1", overflow: "hidden", position: "relative", background: "#000", cursor: "zoom-in" }}
+  return (
+    <div
+      style={{ aspectRatio: "1/1", overflow: "hidden", position: "relative", background: item.type === "image" ? "#f0f0ee" : "#000", cursor: "zoom-in" }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onContextMenu={e => e.preventDefault()}>
-      <video ref={videoRef} src={item.src} muted playsInline
-        onEnded={() => setPlaying(false)}
-        controlsList="nodownload"
-        disablePictureInPicture
-        style={{
-          objectFit: "contain", display: "block", pointerEvents: "none", ...noSave,
-          ...(hovered
-            ? { position: "fixed", top: "10vh", left: "10vw", width: "80vw", height: "80vh", zIndex: 999, background: "rgba(0,0,0,0.85)", boxShadow: "0 0 0 100vmax rgba(0,0,0,0.85)" }
-            : { width: "100%", height: "100%" }),
-        }} />
-      <div style={{ position: "absolute", bottom: 10, left: 10, display: "flex", gap: 6, zIndex: 1000 }}>
-        <button onClick={togglePlay}
-          style={{ background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 36, height: 36, cursor: "pointer", color: "#fff", fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          {playing ? '⏸' : '▶'}
-        </button>
-        <button onClick={toggleSound}
-          style={{ background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 36, height: 36, cursor: "pointer", color: "#fff", fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          {muted ? '🔇' : '🔊'}
-        </button>
-      </div>
+      onContextMenu={e => e.preventDefault()}
+    >
+      {item.type === "image" ? (
+        <>
+          <img src={item.src} alt={`photo ${index + 1}`} draggable={false}
+            style={{ width: "100%", height: "100%", objectFit: item.fit || "cover", display: "block", transition: "transform 0.4s ease", transform: hovered ? "scale(1.06)" : "scale(1)", ...noSave }} />
+          {hovered && (
+            <div style={overlay}>
+              <img src={item.src} alt={`photo ${index + 1}`} draggable={false}
+                style={{ maxWidth: "80vw", maxHeight: "80vh", objectFit: "contain", ...noSave }} />
+            </div>
+          )}
+        </>
+      ) : (
+        <>
+          <video ref={videoRef} src={item.src} muted playsInline
+            onEnded={() => setPlaying(false)}
+            controlsList="nodownload"
+            disablePictureInPicture
+            style={{ objectFit: "contain", display: "block", ...noSave, ...(hovered ? popped : { width: "100%", height: "100%" }) }} />
+          <div style={{ position: "absolute", bottom: 10, left: 10, display: "flex", gap: 6, zIndex: 1000 }}>
+            <button onClick={togglePlay} style={buttonStyle}>{playing ? '⏸' : '▶'}</button>
+            <button onClick={toggleSound} style={buttonStyle}>{muted ? '🔇' : '🔊'}</button>
+          </div>
+        </>
+      )}
     </div>
   );
 }
