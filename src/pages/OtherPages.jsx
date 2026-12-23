@@ -633,7 +633,7 @@ function JadoreGridItem({ item, index }) {
 
   return (
     <div
-      style={{ aspectRatio: "1/1", overflow: "hidden", position: "relative", background: item.type === "image" ? "#f0f0ee" : "#000", cursor: "zoom-in" }}
+      style={{ aspectRatio: "1/1", overflow: "hidden", position: "relative", background: item.type === "image" ? "#f0f0ee" : "#000", cursor: "zoom-in", transition: "transform 0.3s ease", ...(item.type === "video" && hovered ? { transform: "scale(1.25)", zIndex: 10, boxShadow: "0 20px 60px rgba(0,0,0,0.5)" } : {}) }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onContextMenu={e => e.preventDefault()}
@@ -656,7 +656,7 @@ function JadoreGridItem({ item, index }) {
             onLoadedMetadata={e => setRatio(e.target.videoWidth / e.target.videoHeight)}
             controlsList="nodownload"
             disablePictureInPicture
-            style={{ objectFit: "contain", display: "block", ...noSave, ...(hovered ? popped : { width: "100%", height: "100%" }) }} />
+            style={{ width: "100%", height: "100%", objectFit: "contain", display: "block", ...noSave }} />
           <div style={{ position: "absolute", bottom: 10, left: 10, display: "flex", gap: 6, zIndex: 1000 }}>
             <button onClick={togglePlay} style={buttonStyle}>{playing ? '⏸' : '▶'}</button>
             <button onClick={toggleSound} style={buttonStyle}>{muted ? '🔇' : '🔊'}</button>
