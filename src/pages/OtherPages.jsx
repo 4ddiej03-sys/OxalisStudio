@@ -612,6 +612,7 @@ function JadoreGridItem({ item, index }) {
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [hovered, setHovered] = useState(false);
+  const [ratio, setRatio] = useState(1);
   const popped = { position: "fixed", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: `min(90vw, ${90 * ratio}vh)`, aspectRatio: ratio, zIndex: 999, boxShadow: "0 0 0 100vmax rgba(0,0,0,0.85)" };
 
   const togglePlay = () => {
