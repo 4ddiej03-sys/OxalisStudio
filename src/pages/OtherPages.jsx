@@ -612,8 +612,7 @@ function JadoreGridItem({ item, index }) {
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [hovered, setHovered] = useState(false);
-  const [ratio, setRatio] = useState(1);
-  const popped = { position: "fixed", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: `min(90vw, ${90 * ratio}vh)`, aspectRatio: ratio, zIndex: 999, boxShadow: "0 0 0 100vmax rgba(0,0,0,0.85)" };
+  const isVideo = item.type === "video";
 
   const togglePlay = () => {
     if (playing) { videoRef.current.pause(); }
@@ -627,40 +626,44 @@ function JadoreGridItem({ item, index }) {
   };
 
   const noSave = { userSelect: "none", WebkitUserSelect: "none", WebkitTouchCallout: "none", pointerEvents: "none" };
-  const buttonStyle = { background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 36, height: 36, cursor: "pointer", color: "#fff", fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center" };
-  const overlay = { position: "fixed", top: 0, left: 0, right: 0, bottom: 0, zIndex: 999, background: "rgba(0,0,0,0.85)", display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" };
-  
+  const buttonStyle = { background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 36, height: 36, cursor: "pointer", color: "#fff", fontSize: 14 };
 
   return (
     <div
-      style={{ aspectRatio: "1/1", overflow: "hidden", position: "relative", background: item.type === "image" ? "#f0f0ee" : "#000", cursor: "zoom-in", transition: "transform 0.3s ease", ...(item.type === "video" && hovered ? { transform: "scale(1.25)", zIndex: 10, boxShadow: "0 20px 60px rgba(0,0,0,0.5)" } : {}) }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onContextMenu={e => e.preventDefault()}
+      style={{
+        aspectRatio: "1/1", overflow: "hidden", position: "relative",
+        background: isVideo ? "#000" : "#f0f0ee",
+        transition: "transform 0.3s ease",
+        transform: isVideo && hovered ? "scale(1.25)" : "scale(1)",
+        zIndex: isVideo && hovered ? 10 : "auto",
+        outline: isVideo && hovered ? "4px solid red" : "none",
+      }}
     >
-      {item.type === "image" ? (
+      {isVideo ? (
+        <>
+          <video ref={videoRef} src={item.src} muted playsInline
+            onEnded={() => setPlaying(false)}
+            controlsList="nodownload"
+            disablePictureInPicture
+            style={{ width: "100%", height: "100%", objectFit: "contain", display: "block", ...noSave }} />
+          <div style={{ position: "absolute", bottom: 10, left: 10, display: "flex", gap: 6 }}>
+            <button onClick={togglePlay} style={buttonStyle}>{playing ? '⏸' : '▶'}</button>
+            <button onClick={toggleSound} style={buttonStyle}>{muted ? '🔇' : '🔊'}</button>
+          </div>
+        </>
+      ) : (
         <>
           <img src={item.src} alt={`photo ${index + 1}`} draggable={false}
-            style={{ width: "100%", height: "100%", objectFit: item.fit || "cover", display: "block", transition: "transform 0.4s ease", transform: hovered ? "scale(1.06)" : "scale(1)", ...noSave }} />
+            style={{ width: "100%", height: "100%", objectFit: item.fit || "cover", display: "block", ...noSave }} />
           {hovered && (
-            <div style={overlay}>
+            <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, zIndex: 999, background: "rgba(0,0,0,0.85)", display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
               <img src={item.src} alt={`photo ${index + 1}`} draggable={false}
                 style={{ maxWidth: "80vw", maxHeight: "80vh", objectFit: "contain", ...noSave }} />
             </div>
           )}
-        </>
-      ) : (
-        <>
-          <video ref={videoRef} src={item.src} muted playsInline
-            onEnded={() => setPlaying(false)}
-            onLoadedMetadata={e => setRatio(e.target.videoWidth / e.target.videoHeight)}
-            controlsList="nodownload"
-            disablePictureInPicture
-            style={{ width: "100%", height: "100%", objectFit: "contain", display: "block", ...noSave }} />
-          <div style={{ position: "absolute", bottom: 10, left: 10, display: "flex", gap: 6, zIndex: 1000 }}>
-            <button onClick={togglePlay} style={buttonStyle}>{playing ? '⏸' : '▶'}</button>
-            <button onClick={toggleSound} style={buttonStyle}>{muted ? '🔇' : '🔊'}</button>
-          </div>
         </>
       )}
     </div>
