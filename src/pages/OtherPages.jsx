@@ -637,9 +637,8 @@ function JadoreGridItem({ item, index }) {
         aspectRatio: "1/1", overflow: "hidden", position: "relative",
         background: isVideo ? "#000" : "#f0f0ee",
         transition: "transform 0.3s ease",
-        transform: isVideo && hovered ? "scale(1.25)" : "scale(1)",
+        transform: isVideo && hovered ? "scale(1.50)" : "scale(none)",
         zIndex: isVideo && hovered ? 10 : "auto",
-        outline: isVideo && hovered ? "4px solid red" : "none",
       }}
     >
       {isVideo ? (
