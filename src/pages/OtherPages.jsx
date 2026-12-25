@@ -644,7 +644,7 @@ function JadoreGridItem({ item, index }) {
       {isVideo ? (
         <>
           <video ref={videoRef} src={item.src} muted playsInline
-            onEnded={() => setPlaying(false)}
+            onEnded={() => { setPlaying(false); setHovered(false); }}
             controlsList="nodownload"
             disablePictureInPicture
             style={{ width: "100%", height: "100%", objectFit: "contain", display: "block", ...noSave }} />
