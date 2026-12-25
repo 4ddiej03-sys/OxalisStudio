@@ -832,7 +832,7 @@ export function JadorePage({ navigate }) {
     </div>
   );
 }
-
+//-------------- JADORE BY JOE Page END --------------------------------------
 
 export function AboutPage({ navigate }) {
   const serif = "'Cormorant Garamond', Georgia, serif";
